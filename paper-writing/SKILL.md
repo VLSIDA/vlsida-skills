@@ -148,7 +148,8 @@ reader never has to guess whether a number is picoseconds or percent.
   label — never leave them only in the caption or body.
 - If a table mixes composite/derived units, name the unit explicitly (e.g.
   "PPA-cost units", "% vs.\ default") in the header, not just the caption.
-- Plots: both axes labeled with quantity **and** unit; a legend if >1 series.
+- Plots: a title, and both axes labeled with quantity **and** unit; a legend if
+  >1 series.
 - **Readable in black and white.** Give every series a unique line style or
   marker, not just a color, and make lines and markers thick enough to see when
   printed.
@@ -296,6 +297,8 @@ and stand alone in a citation list.
 ## Rule 10 — LaTeX hygiene
 
 - **Spell check** the source (`aspell` or `ispell` handle LaTeX).
+- **Numbers with units go in math mode**, with no space before the unit:
+  `$2.9mW$`, `$3GHz$`, `$4ns$`.
 - **Cross-references always use `\ref`**: `Section~\ref{}` (`Chapter` in a thesis),
   `Figure~\ref{}`, `Table~\ref{}`, `Equation~\eqref{}`, so numbers update
   automatically. Never type a number by hand.
