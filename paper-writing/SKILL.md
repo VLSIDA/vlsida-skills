@@ -1,6 +1,6 @@
 ---
 name: paper-writing
-description: Conventions for writing and editing academic papers (LaTeX). Enforces captions that state the conclusion (not describe the table), a topic comment before every paragraph, units on every table column and plot axis, consistent compact references, an abstract that answers problem/difficulty/approach/results, a motivating Figure 1, and human-authored style with AI used only to polish (no AI tells). Use whenever creating or editing paper .tex source.
+description: Conventions for writing and editing academic papers (LaTeX). Enforces captions that state the conclusion (not describe the table), a topic comment before every paragraph, units on every table column and plot axis, consistent compact references, an abstract that answers problem/difficulty/approach/results, a motivating Figure 1, human-authored style with AI used only to polish (no AI tells), an introduction that lists contributions, LaTeX hygiene (refs, equations, spell check), and precise plain sentences. Use whenever creating or editing paper .tex source.
 author: Matthew Guthaus
 user_invocable: true
 ---
@@ -149,6 +149,11 @@ reader never has to guess whether a number is picoseconds or percent.
 - If a table mixes composite/derived units, name the unit explicitly (e.g.
   "PPA-cost units", "% vs.\ default") in the header, not just the caption.
 - Plots: both axes labeled with quantity **and** unit; a legend if >1 series.
+- **Readable in black and white.** Give every series a unique line style or
+  marker, not just a color, and make lines and markers thick enough to see when
+  printed.
+- **One visual style.** All plots and images in a paper share fonts, sizes, line
+  widths, and color scheme. Mixed styles look sloppy.
 
 Before finishing any table or figure, scan every column/axis and confirm each has
 a unit. A number without a unit is a bug.
@@ -169,6 +174,14 @@ Bibliographies drift into inconsistency; keep every entry to one house style.
 - **Drop boilerplate prefixes.** Omit `ACM/IEEE`, `Proceedings of the`, `In Proc.\
   of the` where they add nothing — `in \textit{Proc. ICCAD}, 2021` or just
   `ICCAD, 2021`, consistently.
+- **Conference vs. journal versions.** In a conference version, use acronyms to
+  keep entries short (`DAC`, `ICCAD`), unless the venue is uncommon for the topic.
+  In a journal version, or whenever length does not matter, use the full name with
+  the acronym (`Design Automation Conference (DAC)`).
+- **Complete entries.** Include page numbers, volume, and issue number wherever
+  they exist.
+- **Protect case in titles.** Put `{}` around acronyms and units in BibTeX titles
+  (`{CMOS}`, `{GHz}`) so the bibliography style does not lowercase them.
 - Consistent field order and punctuation across all entries (authors, ``title,''
   venue, year). If one entry has a volume/number, format volumes the same way
   everywhere they appear.
@@ -273,8 +286,81 @@ and stand alone in a citation list.
 - **Check uniqueness before finalizing.** Search the title (Scholar, DBLP); if it
   collides with existing work, sharpen it.
 
+## Rule 9 — The introduction states the contributions and the roadmap
+
+- In a conference paper, aim for an introduction of about one page.
+- End the introduction with a bulleted list of the contributions. Reviewers should
+  not have to search for what is new.
+- Close with a short summary of the remaining sections.
+
+## Rule 10 — LaTeX hygiene
+
+- **Spell check** the source (`aspell` or `ispell` handle LaTeX).
+- **Cross-references always use `\ref`**: `Section~\ref{}` (`Chapter` in a thesis),
+  `Figure~\ref{}`, `Table~\ref{}`, `Equation~\eqref{}`, so numbers update
+  automatically. Never type a number by hand.
+- **No `??` in the PDF.** Fix every undefined reference and citation; LaTeX lists
+  them as warnings in the log.
+- **Equations are part of a sentence**, with punctuation, and every variable is
+  defined unless it was defined earlier:
+
+  ```latex
+  An example is a line,
+  \begin{equation}
+    y = mx + b,
+  \end{equation}
+  where $m$ is the slope and $b$ is the offset.
+  ```
+
+  The text after the equation continues the sentence, so it is not capitalized
+  and not indented (no blank line after the equation in the source).
+
+## Rule 11 — Precise, plain sentences
+
+These complement Rule 7: they apply to all prose, AI-polished or not.
+
+- **Never use a citation as a noun.** Not "In [4], the authors..." or "[4] showed
+  that". Write "Smith et al. showed that ... [4]."
+- **Define every acronym at first use**, Like This (LT), with a space before the
+  opening parenthesis.
+- **Use active verbs.** "Our algorithm optimized the solution", not "the result
+  was optimized". Passive voice hides who did what.
+- **Don't start a sentence with "And" or "Or".** Join it to the previous sentence
+  instead.
+- **Hyphenate compound adjectives.** A low-power, high-speed design; a design that
+  is low power and high speed.
+- **Capitalize only** proper nouns, acronyms being defined, and the start of a
+  sentence.
+- **Cut unnecessary words:**
+
+  | Instead of | Write |
+  |---|---|
+  | so as to | so |
+  | in order to | to |
+  | analysis of the effect of X | analysis of X |
+  | consider the fact that X | consider X |
+  | parameters consist of | parameters are |
+  | the idea behind X is | X is / X uses |
+  | which means that | so |
+  | gives X the ability to | lets X |
+  | is different | differs |
+  | is built on | builds on |
+  | it is observed that X | X (or, if needed, we observe that X) |
+  | as can be seen in the figure, X | the figure shows that X (or just X) |
+  | has the potential to | could |
+  | a sufficient amount of | enough |
+  | utilize, make use of | use |
+  | note that X, it is worth noting that X | X |
+
+- **Replace vague words with evidence.** "Huge" needs a number or a comparison.
+  "X is important", "X is a major problem", and "X is a simple task" each need the
+  reason.
+- **Avoid subjective words.** "Novel": if you are the first to do something, say so.
+  "Optimal": only if it is optimal by a stated criterion.
+
 ## Workflow
 
+- Before a draft goes to the advisor, check it against every rule here.
 - Before any structural edit, run `./get_outline.sh` (Rule 2) and read the outline
   end-to-end; edit the outline first, then the prose.
 - Compile-check with `pdflatex` before committing; remove build artifacts

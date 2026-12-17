@@ -33,7 +33,7 @@ The installer is idempotent: entries that are already symlinks are left alone si
 | Skill | Description |
 |---|---|
 | [`brutal-review`](brutal-review/) | Brutal final-pass reviewer for near-final research paper submissions. Returns a structured triage report: must-fix issues, suggested polish, a terminology consistency table, citation audit, and a "logic cop" summary of overclaims and handwavy arguments. Attributed to Todd Austin. |
-| [`paper-writing`](paper-writing/) | House-style conventions for writing and editing LaTeX papers: captions that state the conclusion rather than describe the table, a topic comment before every paragraph to keep the outline focused, units on every table column and plot axis, and consistent compact references. Use while drafting or editing `.tex` source. |
+| [`paper-writing`](paper-writing/) | House-style conventions for writing and editing LaTeX papers: captions that state the conclusion rather than describe the table, a topic comment before every paragraph to keep the outline focused, units on every table column and plot axis, consistent compact references, an introduction that lists contributions, LaTeX hygiene, and precise plain sentences. Use while drafting or editing `.tex` source. |
 
 ### Cloud / Research Computing
 
